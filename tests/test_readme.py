@@ -15,7 +15,12 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 def test_readme_basics():
     assert README.startswith("# dbtward")
-    assert "**dbtward is not on PyPI yet.**" in README
+    assert "not on PyPI yet" not in README
+    assert "pip install dbtward\n" in README
+    assert (
+        "[![PyPI](https://img.shields.io/pypi/v/dbtward)](https://pypi.org/project/dbtward/)"
+        in README
+    )
     assert 'pip install "dbtward @ git+https://github.com/shaikbasha1437/dbtward.git"' in README
     assert "github.io" not in README
     assert "Live demo" not in README
@@ -61,7 +66,8 @@ def test_readme_cli_examples_run():
 
 def test_examples_exist():
     workflow = (ROOT / "examples" / "github-actions.yml").read_text(encoding="utf-8")
-    assert "git+https://github.com/shaikbasha1437/dbtward.git" in workflow
+    assert "pip install dbtward\n" in workflow
+    assert "git+https" not in workflow
     assert (ROOT / "LICENSE").read_text().startswith("MIT License")
     assert "0.1.0 (2026-12-28)" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 

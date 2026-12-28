@@ -2,9 +2,18 @@
 
 Statically audit a dbt project offline. dbtward reads `dbt_project.yml`, model SQL, schema YAML, macros and singular tests, and reports broken `ref()` and `source()` calls, `ref()` cycles, duplicate model names, hardcoded tables and secrets, missing tests, and model hygiene issues. It does not install `dbt-core` and does not connect to a warehouse.
 
-**dbtward is not on PyPI yet.** Install it from GitHub as shown below.
-
 ## Install
+
+[![PyPI](https://img.shields.io/pypi/v/dbtward)](https://pypi.org/project/dbtward/)
+[![CI](https://github.com/shaikbasha1437/dbtward/actions/workflows/ci.yml/badge.svg)](https://github.com/shaikbasha1437/dbtward/actions/workflows/ci.yml)
+
+Install from PyPI:
+
+```bash
+pip install dbtward
+```
+
+Or install from GitHub:
 
 ```bash
 pip install "dbtward @ git+https://github.com/shaikbasha1437/dbtward.git"
