@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: Orders joined to customer names.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null

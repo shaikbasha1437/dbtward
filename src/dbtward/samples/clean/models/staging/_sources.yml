@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: shop
+    description: Shop application database.
+    tables:
+      - name: orders
+        description: One row per order.
+      - name: customers
+        description: One row per customer.
